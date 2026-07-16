@@ -270,8 +270,8 @@
           <p class="section-subtext">Scenes and scores side by side — the fastest way to hear whether my sound fits
             your story.</p>
         </div>
-        <!-- PLACEHOLDER VIDEO: swap data-video for the composer's real showreel URL (mp4 or hosted stream) -->
-        <div class="showreel-cinema reveal" data-video="https://assets.mixkit.co/videos/44143/44143-720.mp4">
+        <!-- YouTube-backed showreel: real orchestral scoring session footage -->
+        <div class="showreel-cinema reveal" data-youtube="LQ_dIJ1Hd6I">
           <img src="assets/images/hero2-bg.jpg" alt="Showreel preview — scoring stage still" class="showreel-poster"
             loading="lazy" />
           <div class="showreel-scrim" aria-hidden="true"></div>
@@ -285,6 +285,27 @@
         </div>
       </div>
     </section>
+
+    <script>
+      document.querySelectorAll('.showreel-cinema[data-youtube]').forEach(function (cinema) {
+        var playBtn = cinema.querySelector('.showreel-play');
+        playBtn.addEventListener('click', function () {
+          var videoId = cinema.getAttribute('data-youtube');
+          var iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
+          iframe.setAttribute('frameborder', '0');
+          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+          iframe.setAttribute('allowfullscreen', '');
+          iframe.style.position = 'absolute';
+          iframe.style.inset = '0';
+          iframe.style.width = '100%';
+          iframe.style.height = '100%';
+          iframe.style.border = '0';
+          cinema.innerHTML = '';
+          cinema.appendChild(iframe);
+        });
+      });
+    </script>
     <!-- ─── FEATURED SCORES ───────────────────────────────── -->
     <section class="section demo-reel" id="demo-reel" aria-label="Featured scores">
       <div class="container">
