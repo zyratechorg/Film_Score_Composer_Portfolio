@@ -316,7 +316,7 @@ function initForms() {
   });
 }
 
-/* ─── AUDIO PLAYBACK ────────────────────────────────────── */
+/* ─── AUDIO PLAYBACK ──────────────────────────────── */
 /* Real HTML5 audio. Tracks are wired via data-audio attributes in the
    markup — the current URLs are royalty-free placeholders; replace each
    data-audio with the composer's actual track files. */
