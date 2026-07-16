@@ -102,12 +102,11 @@
             <em>between frames</em>
           </h1>
           <p class="hero-lead">
-            I'm Marcus Hale — I compose orchestral and electronic scores for cinema, games, and trailers. Every project
-            begins with silence and ends with something that moves people.
+            I am Marcus Hale. I weave orchestral and electronic textures for cinema, games, and trailers. My focus is finding the emotional truth of your story, crafting scores that linger long after the screen goes dark.
           </p>
           <div class="hero-cta">
             <a href="contact.html" class="btn btn-primary">
-              <i class="ph ph-envelope"></i> Start a Project
+              <i class="ph ph-envelope"></i> Start a Collaboration
             </a>
             <a href="#demo-reel" class="btn btn-outline">
               <i class="ph ph-play-circle"></i> Hear My Work
@@ -132,7 +131,8 @@
           <div class="hero-visual-card">
             <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=700&q=80"
               alt="Marcus Hale composing at his studio" class="hero-card-image" loading="eager" />
-            <div class="hero-card-player">
+            <!-- PLACEHOLDER AUDIO: swap data-audio for the composer's real featured track -->
+            <div class="hero-card-player" data-audio="assets/audio/hero-theme.mp3">
               <button class="play-btn" aria-label="Play demo track">
                 <i class="ph ph-play"></i>
               </button>
@@ -174,8 +174,8 @@
     <section class="section works" id="services" aria-label="Services">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow" style="text-align:center;display:block;">What I Do</span>
-          <h2 class="section-heading">Composing across every screen</h2>
+          <span class="section-eyebrow" style="text-align:center;display:block;">My Craft</span>
+          <h2 class="section-heading"><em>Crafting</em> emotional truths</h2>
           <p class="section-subtext">From intimate indie films to AAA game titles — I bring emotional depth through
             music that serves the story.</p>
         </div>
@@ -260,17 +260,46 @@
       </div>
     </section>
 
-    <!-- ─── DEMO REEL ─────────────────────────────────────── -->
-    <section class="section demo-reel" id="demo-reel" aria-label="Demo reel samples">
+    <!-- ─── SHOWREEL ──────────────────────────────────────── -->
+    <section class="section showreel" id="showreel" aria-label="Showreel">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" style="text-align:center;display:block;">Process</span>
+          <h2 class="section-heading">The <em>sound</em> of my stories</h2>
+          <p class="section-subtext">Scenes and scores side by side — the fastest way to hear whether my sound fits
+            your story.</p>
+        </div>
+        <!-- PLACEHOLDER VIDEO: swap data-video for the composer's real showreel URL (mp4 or hosted stream) -->
+        <div class="showreel-cinema reveal"
+          data-video="https://test-videos.co.uk/vids/sintel/mp4/h264/1080/Sintel_1080_10s_5MB.mp4">
+          <img src="assets/images/hero2-bg.jpg" alt="Showreel preview — scoring stage still" class="showreel-poster"
+            loading="lazy" />
+          <div class="showreel-scrim" aria-hidden="true"></div>
+          <button class="showreel-play" aria-label="Play showreel">
+            <i class="ph ph-play"></i>
+          </button>
+          <div class="showreel-caption" aria-hidden="true">
+            <span class="showreel-caption-label">2026 Showreel</span>
+            <span class="showreel-caption-meta">Film · Games · Trailers — 2:24</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FEATURED SCORES ───────────────────────────────── -->
+    <section class="section demo-reel" id="demo-reel" aria-label="Featured scores">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow" style="text-align:center;display:block;">Listen</span>
-          <h2 class="section-heading">Selected compositions</h2>
-          <p class="section-subtext">A curated selection of recent work across genres and formats.</p>
+          <h2 class="section-heading">Featured scores</h2>
+          <p class="section-subtext">Press play on any piece — a curated selection of recent work across genres and
+            formats.</p>
         </div>
         <div class="reel-gallery reveal">
 
-          <div class="reel-card">
+          <!-- PLACEHOLDER AUDIO: swap each data-audio for the composer's real track URLs -->
+          <div class="reel-card" data-audio="assets/audio/dusk-protocol.mp3"
+            role="button" tabindex="0" aria-label="Play Dusk Protocol main theme">
             <img src="assets/images/dusk-protocol.jpg" alt="Dusk Protocol — cyberpunk thriller score" class="reel-thumb"
               loading="lazy" />
             <div class="reel-card-overlay">
@@ -281,9 +310,11 @@
                 <div class="reel-card-duration">3:14 · Feature Film · 2024</div>
               </div>
             </div>
+            <span class="reel-card-progress" aria-hidden="true"></span>
           </div>
 
-          <div class="reel-card">
+          <div class="reel-card" data-audio="assets/audio/echoes-of-veil.mp3"
+            role="button" tabindex="0" aria-label="Play Echoes of Veil overworld theme">
             <img src="assets/images/echoes-of-veil.jpg" alt="Echoes of Veil — fantasy game score" class="reel-thumb"
               loading="lazy" />
             <div class="reel-card-overlay">
@@ -294,9 +325,11 @@
                 <div class="reel-card-duration">2:58 · Video Game · 2023</div>
               </div>
             </div>
+            <span class="reel-card-progress" aria-hidden="true"></span>
           </div>
 
-          <div class="reel-card">
+          <div class="reel-card" data-audio="assets/audio/neon-hollow.mp3"
+            role="button" tabindex="0" aria-label="Play Neon Hollow score">
             <img src="assets/images/neon-hollow.jpg" alt="Neon Hollow — electronic ambient score" class="reel-thumb"
               loading="lazy" />
             <div class="reel-card-overlay">
@@ -307,9 +340,11 @@
                 <div class="reel-card-duration">4:02 · Short Film · 2023</div>
               </div>
             </div>
+            <span class="reel-card-progress" aria-hidden="true"></span>
           </div>
 
-          <div class="reel-card">
+          <div class="reel-card" data-audio="assets/audio/weight-of-stars.mp3"
+            role="button" tabindex="0" aria-label="Play The Weight of Stars score">
             <img src="assets/images/weight-of-stars.jpg" alt="The Weight of Stars — documentary score"
               class="reel-thumb" loading="lazy" />
             <div class="reel-card-overlay">
@@ -320,9 +355,11 @@
                 <div class="reel-card-duration">2:33 · Documentary · 2022</div>
               </div>
             </div>
+            <span class="reel-card-progress" aria-hidden="true"></span>
           </div>
 
-          <div class="reel-card">
+          <div class="reel-card" data-audio="assets/audio/fractured-bloom.mp3"
+            role="button" tabindex="0" aria-label="Play Fractured Bloom trailer cue">
             <img src="assets/images/fractured-bloom.jpg" alt="Fractured Bloom — trailer score" class="reel-thumb"
               loading="lazy" />
             <div class="reel-card-overlay">
@@ -333,9 +370,11 @@
                 <div class="reel-card-duration">1:45 · Trailer · 2024</div>
               </div>
             </div>
+            <span class="reel-card-progress" aria-hidden="true"></span>
           </div>
 
-          <div class="reel-card">
+          <div class="reel-card" data-audio="assets/audio/quiet-meridian.mp3"
+            role="button" tabindex="0" aria-label="Play Quiet Meridian score">
             <img src="assets/images/quiet-meridian.jpg" alt="Quiet Meridian — chamber score" class="reel-thumb"
               loading="lazy" />
             <div class="reel-card-overlay">
@@ -346,6 +385,7 @@
                 <div class="reel-card-duration">3:40 · Indie Film · 2022</div>
               </div>
             </div>
+            <span class="reel-card-progress" aria-hidden="true"></span>
           </div>
 
         </div>
@@ -355,7 +395,7 @@
     <section class="section about" id="about" aria-label="About Marcus Hale">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow" style="text-align:center;display:block;">About Me</span>
+          <span class="section-eyebrow" style="text-align:center;display:block;">About the Composer</span>
           <h2 class="section-heading">The Story Behind the Sound</h2>
           <p class="section-subtext">A glimpse into the background, creative philosophy, and workspace of Marcus Hale.
           </p>
@@ -403,8 +443,8 @@
     <section class="section projects" id="projects" aria-label="Selected projects">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow" style="text-align:center;display:block;">Case Studies</span>
-          <h2 class="section-heading">Behind the score</h2>
+          <span class="section-eyebrow" style="text-align:center;display:block;">Selected Works</span>
+          <h2 class="section-heading"><em>Behind</em> the score</h2>
           <p class="section-subtext">Click any project to read about the creative process behind it.</p>
         </div>
         <div class="projects-list reveal">
@@ -509,6 +549,76 @@
       </div>
     </section>
 
+    <!-- ─── AWARDS & 
+    <section class="section" style="background:var(--bg-primary);" id="awards" aria-label="Awards and recognition">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" style="text-align:center;display:block;">Awards &amp; Recognition</span>
+          <h2 class="section-heading">Work that has been noticed</h2>
+          <p class="section-subtext">A selection of awards, nominations, and press coverage from the past four years.
+          </p>
+        </div>
+        <div class="awards-layout reveal">
+
+          <div class="awards-images">
+            <div class="awards-image-main">
+              <img src="assets/images/award-ceremony.jpg" alt="Film festival awards ceremony" loading="lazy" />
+            </div>
+            <div class="awards-image-pair">
+              <img src="assets/images/award-shelf.jpg" alt="Award trophy on studio shelf" loading="lazy" />
+              <img src="assets/images/award-press.jpg" alt="Press review coverage" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="awards-content">
+            <ul class="awards-list">
+              <li class="award-item">
+                <div class="award-item-top">
+                  <span class="award-title">Best Sound — Edinburgh Documentary Film Festival</span>
+                  <span class="award-year">2022</span>
+                </div>
+                <span class="award-project">The Weight of Stars</span>
+              </li>
+              <li class="award-item">
+                <div class="award-item-top">
+                  <span class="award-title">Outstanding Score — London Indie Film Awards</span>
+                  <span class="award-year">2023</span>
+                </div>
+                <span class="award-project">Quiet Meridian</span>
+              </li>
+              <li class="award-item">
+                <div class="award-item-top">
+                  <span class="award-title">Nominated — BAFTA Games Music</span>
+                  <span class="award-year">2024</span>
+                </div>
+                <span class="award-project">Echoes of Veil</span>
+              </li>
+              <li class="award-item">
+                <div class="award-item-top">
+                  <span class="award-title">"A composer to watch" — Film Music Weekly</span>
+                  <span class="award-year">2024</span>
+                </div>
+                <span class="award-project">Press Feature</span>
+              </li>
+              <li class="award-item">
+                <div class="award-item-top">
+                  <span class="award-title">Finalist — Sundance Composer Fellowship</span>
+                  <span class="award-year">2023</span>
+                </div>
+                <span class="award-project">Open Category</span>
+              </li>
+            </ul>
+            <div style="text-align:center;margin-block-start:var(--space-md);">
+              <a href="about.html" class="btn btn-ghost" style="margin-block-start:0;">
+                Full biography <i class="ph ph-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>RECOGNITION ──────────────────────────── -->
+
     <!-- ─── SCORE DIVIDER ─────────────────────────────────── -->
     <div class="container">
       <div class="score-divider" aria-hidden="true">
@@ -520,7 +630,7 @@
     <section class="section testimonials" aria-label="Client testimonials">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow" style="text-align:center;display:block;">Voices</span>
+          <span class="section-eyebrow" style="text-align:center;display:block;">Client Testimonials</span>
           <h2 class="section-heading">What directors say</h2>
         </div>
         <div class="testimonials-grid reveal">
@@ -563,6 +673,107 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ───────────────────────────────────────── -->
+    <section class="section contact" id="contact" aria-label="Contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" style="text-align:center;display:block;">Start a Collaboration</span>
+          <h2 class="section-heading">Let's score your <em>story</em></h2>
+          <p class="section-subtext">Tell me what you're making and what it should make people feel — I reply to every
+            brief within 48 hours.</p>
+        </div>
+        <div class="contact-layout">
+
+          <!-- Quick project brief form -->
+          <div class="reveal">
+            <form data-validate action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate
+              aria-label="Quick project brief form">
+              <div class="form-group">
+                <label class="form-label" for="hc-name">Your Name <span aria-hidden="true">*</span></label>
+                <input class="form-control" type="text" id="hc-name" name="name" required placeholder="Your name"
+                  autocomplete="name" />
+                <span class="form-error" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="hc-email">Email Address <span aria-hidden="true">*</span></label>
+                <input class="form-control" type="email" id="hc-email" name="email" required
+                  placeholder="you@example.com" autocomplete="email" />
+                <span class="form-error" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="hc-type">Project Type <span aria-hidden="true">*</span></label>
+                <select class="form-control form-select" id="hc-type" name="project_type" required>
+                  <option value="">Select project type...</option>
+                  <option value="feature-film">Feature Film</option>
+                  <option value="short-film">Short Film</option>
+                  <option value="documentary">Documentary</option>
+                  <option value="video-game">Video Game</option>
+                  <option value="trailer">Trailer / Promo</option>
+                  <option value="series">Series / TV</option>
+                  <option value="other">Other</option>
+                </select>
+                <span class="form-error" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="hc-message">Tell me about the project <span
+                    aria-hidden="true">*</span></label>
+                <textarea class="form-control" id="hc-message" name="message" required
+                  placeholder="What's the story, and what should the music make audiences feel?" rows="4"></textarea>
+                <span class="form-error" role="alert"></span>
+              </div>
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary">
+                  <i class="ph ph-paper-plane-tilt"></i> Send Project Brief
+                </button>
+                <a href="contact.html" class="btn btn-ghost">Full collaboration form <i
+                    class="ph ph-arrow-right"></i></a>
+              </div>
+              <div class="form-success-msg" role="status" aria-live="polite">
+                <i class="ph ph-check-circle" style="margin-inline-end:0.5rem;"></i>
+                Brief received — I'll be in touch within 48 hours.
+              </div>
+            </form>
+          </div>
+
+          <!-- Contact details -->
+          <div class="reveal contact-info-sidebar">
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="ph ph-envelope"></i></div>
+              <div>
+                <div class="contact-label">Email</div>
+                <a href="mailto:marcus@cinetone.com" class="contact-value">marcus@cinetone.com</a>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="ph ph-phone"></i></div>
+              <div>
+                <div class="contact-label">Phone</div>
+                <span class="contact-value">+44 20 7946 0831</span>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="ph ph-clock"></i></div>
+              <div>
+                <div class="contact-label">Response Time</div>
+                <span class="contact-value">Within 48 hours</span>
+              </div>
+            </div>
+            <div style="margin-block-start:var(--space-lg);">
+              <h4 style="font-size:1.1rem;margin-block-end:var(--space-sm);">Find me on</h4>
+              <div class="footer-social">
+                <a href="#" class="social-link" aria-label="SoundCloud"><i class="ph ph-soundcloud-logo"></i></a>
+                <a href="#" class="social-link" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+                <a href="#" class="social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                <a href="#" class="social-link" aria-label="IMDB"><i class="ph ph-film-strip"></i></a>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -619,7 +830,9 @@
           <ul class="footer-links">
             <li><a href="blog.html" class="footer-link">Journal</a></li>
             <li><a href="blog-single.html" class="footer-link">Latest Post</a></li>
-            <li><a href="#demo-reel" class="footer-link">Demo Reel</a></li>
+            <li><a href="#showreel" class="footer-link">Showreel</a></li>
+            <li><a href="#demo-reel" class="footer-link">Featured Scores</a></li>
+            <li><a href="#awards" class="footer-link">Awards</a></li>
             <li><a href="404.html" class="footer-link">404 Page</a></li>
             <li><a href="coming-soon.html" class="footer-link">Coming Soon</a></li>
           </ul>

@@ -316,9 +316,135 @@ function initForms() {
   });
 }
 
-/* ─── AUDIO PLAYER MOCK ─────────────────────────────────── */
+/* ─── AUDIO PLAYBACK ────────────────────────────────────── */
+/* Real HTML5 audio. Tracks are wired via data-audio attributes in the
+   markup — the current URLs are royalty-free placeholders; replace each
+   data-audio with the composer's actual track files. */
+let stopAllAudio = () => { };
+
+function initAudioPlayers() {
+  const players = document.querySelectorAll('[data-audio]');
+  if (!players.length) return;
+
+  const audio = new Audio();
+  audio.preload = 'none';
+  let active = null;
+
+  const formatTime = s => {
+    if (!isFinite(s)) return '0:00';
+    const m = Math.floor(s / 60);
+    const sec = String(Math.floor(s % 60)).padStart(2, '0');
+    return m + ':' + sec;
+  };
+
+  function setState(el, playing) {
+    el.classList.toggle('playing', playing);
+    const icon = el.querySelector('.play-btn i, .reel-card-play i');
+    if (icon) icon.className = playing ? 'ph ph-pause' : 'ph ph-play';
+  }
+
+  function setLoading(el, loading) {
+    el.classList.toggle('audio-loading', loading);
+    if (loading) {
+      const icon = el.querySelector('.play-btn i, .reel-card-play i');
+      if (icon) icon.className = 'ph ph-circle-notch';
+    }
+  }
+
+  function stop() {
+    audio.pause();
+    if (active) {
+      setLoading(active, false);
+      setState(active, false);
+      const bar = active.querySelector('.reel-card-progress');
+      if (bar) bar.style.width = '0%';
+      const time = active.querySelector('.player-duration');
+      if (time && time.dataset.original) time.textContent = time.dataset.original;
+      active = null;
+    }
+  }
+  stopAllAudio = stop;
+
+  audio.addEventListener('ended', stop);
+  audio.addEventListener('error', stop);
+  // Buffering indicator: spinner between click and actual sound
+  audio.addEventListener('playing', () => { if (active) { setLoading(active, false); setState(active, true); } });
+  audio.addEventListener('waiting', () => { if (active) setLoading(active, true); });
+  audio.addEventListener('timeupdate', () => {
+    if (!active || !audio.duration) return;
+    const bar = active.querySelector('.reel-card-progress');
+    if (bar) bar.style.width = (audio.currentTime / audio.duration) * 100 + '%';
+    const time = active.querySelector('.player-duration');
+    if (time) {
+      if (!time.dataset.original) time.dataset.original = time.textContent;
+      time.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
+    }
+  });
+
+  function toggle(el) {
+    if (active === el) {
+      if (audio.paused) { audio.play().catch(() => { }); setState(el, true); }
+      else { audio.pause(); setState(el, false); }
+      return;
+    }
+    stop();
+    audio.src = el.getAttribute('data-audio');
+    audio.currentTime = 0;
+    audio.play().catch(() => { });
+    active = el;
+    setState(el, true);
+    setLoading(el, true); // cleared by the 'playing' event once sound starts
+  }
+
+  players.forEach(el => {
+    // Warm the HTTP cache on hover/focus so the click starts near-instantly
+    let warmed = false;
+    const warm = () => {
+      if (warmed) return;
+      warmed = true;
+      fetch(el.getAttribute('data-audio')).catch(() => { });
+    };
+    el.addEventListener('pointerenter', warm, { once: true });
+    el.addEventListener('focusin', warm, { once: true });
+
+    el.addEventListener('click', () => toggle(el));
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle(el);
+      }
+    });
+  });
+}
+
+/* ─── SHOWREEL VIDEO ────────────────────────────────────── */
+/* Click-to-play facade: the poster is swapped for a <video> element
+   whose source comes from data-video (placeholder — replace with the
+   composer's real showreel). */
+function initShowreel() {
+  document.querySelectorAll('[data-video]').forEach(box => {
+    const btn = box.querySelector('.showreel-play');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      stopAllAudio();
+      const video = document.createElement('video');
+      video.src = box.getAttribute('data-video');
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.className = 'showreel-video';
+      video.setAttribute('aria-label', 'Showreel video');
+      box.innerHTML = '';
+      box.appendChild(video);
+      video.play().catch(() => { });
+    });
+  });
+}
+
+/* ─── AUDIO PLAYER MOCK (pages without real tracks) ─────── */
 function initPlayer() {
   document.querySelectorAll('.play-btn').forEach(btn => {
+    if (btn.closest('[data-audio], [data-video]')) return; // handled by real players
     btn.addEventListener('click', () => {
       const icon = btn.querySelector('i');
       const isPlaying = btn.classList.contains('playing');
@@ -374,6 +500,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initTypewriter();
   initCountdown();
   initForms();
+  initAudioPlayers();
+  initShowreel();
   initPlayer();
   initBackToTop();
 

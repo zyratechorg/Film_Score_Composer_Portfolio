@@ -45,3 +45,11 @@
 [dir="rtl"] .form-select {
   background-position: left 1rem center;
 }
+
+@media (max-width: 767px) {
+  [dir="rtl"] .about-image-accent {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    inset-block-end: 0;
+  }
+}
