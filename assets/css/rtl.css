@@ -42,6 +42,10 @@
   transform: translateX(-4px);
 }
 
+[dir="rtl"] .footer-link .footer-arrow {
+  transform: scaleX(-1);
+}
+
 [dir="rtl"] .form-select {
   background-position: left 1rem center;
 }

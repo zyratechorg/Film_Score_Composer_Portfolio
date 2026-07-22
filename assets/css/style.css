@@ -1916,7 +1916,18 @@ textarea.form-control {
   font-size: var(--s-label);
   color: var(--text-secondary);
   transition: color var(--transition), transform var(--transition);
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-link i {
+  margin-inline-end: 0.5rem;
+}
+
+.footer-link .footer-arrow {
+  margin-inline-end: 0.5rem;
   display: inline-block;
+  transition: transform var(--transition);
 }
 
 .footer-link:hover {
@@ -3285,6 +3296,11 @@ html[data-vt="shrink"]::view-transition-new(root) { z-index: 1; }
     display: flex;
     flex-direction: column-reverse;
     gap: var(--space-lg);
+  }
+
+  .about-image-accent {
+    inset-block-end: 0;
+    inset-inline-end: 0;
   }
 
   .service-steps-grid {
